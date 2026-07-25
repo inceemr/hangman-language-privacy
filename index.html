@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik Politikası — Hangman Language</title>
+<style>
+  :root {
+    --bg: #F7F3EC; --surface: #FFFDF9; --text: #2C2925; --muted: #6B645B;
+    --accent: #C05B41; --line: #E6DED1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1714; --surface: #242019; --text: #F3EDE4; --muted: #B7AC9E;
+      --accent: #F2A48F; --line: #3A332B;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1rem 4rem;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+  }
+  main { max-width: 720px; margin: 0 auto; background: var(--surface);
+         padding: 2.5rem; border-radius: 16px; border: 1px solid var(--line); }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; color: var(--accent); }
+  .updated { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: .75rem 0; font-size: .95rem; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .box { background: var(--bg); border: 1px solid var(--line);
+         border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 2.5rem;
+           padding-top: 1.25rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gizlilik Politikası</h1>
+  <div class="updated">Hangman Language · Son güncelleme: 25 Temmuz 2026</div>
+
+  <p>
+    Bu politika, <strong>Hangman Language</strong> uygulamasının hangi verileri
+    işlediğini açıklar. Uygulama, İngilizce kelime öğrenmeye yönelik bir adam
+    asmaca oyunudur.
+  </p>
+
+  <div class="box">
+    <strong>Özet:</strong> Uygulama temel olarak çevrimdışı çalışır ve tüm
+    ilerlemeniz cihazınızda saklanır. Yalnızca <em>siz isterseniz</em> Google
+    hesabınızla giriş yaparsanız, ilerlemeniz cihazlar arasında taşınabilmesi
+    için hesabınıza bağlı olarak buluta yedeklenir. Reklam yoktur, analiz
+    (analytics) izlemesi yoktur ve verileriniz üçüncü taraflara satılmaz.
+  </div>
+
+  <h2>1. Giriş yapmadan kullanım</h2>
+  <p>
+    Uygulamayı hesap oluşturmadan kullanabilirsiniz. Bu durumda tüm verileriniz
+    <strong>yalnızca cihazınızda</strong> saklanır ve hiçbir sunucuya
+    gönderilmez:
+  </p>
+  <ul>
+    <li>Çözülen kelimeler, doğru/yanlış geçmişi ve zaman damgaları</li>
+    <li>XP, seviye ilerlemesi, günlük hedef ve seri (streak) bilgisi</li>
+    <li>Tekrar (aralıklı yineleme) kayıtları</li>
+    <li>Ses, titreşim, tema ve günlük hedef tercihleri</li>
+  </ul>
+  <p>Uygulamayı silerseniz bu veriler cihazınızdan kalıcı olarak silinir.</p>
+
+  <h2>2. Google ile giriş yaparsanız</h2>
+  <p>
+    Giriş tamamen isteğe bağlıdır ve ilerlemenizi yedeklemek/başka cihaza
+    taşımak içindir. Giriş yaptığınızda işlenen veriler:
+  </p>
+  <table>
+    <tr><th>Veri</th><th>Amaç</th></tr>
+    <tr><td>E-posta adresi, ad, profil fotoğrafı</td><td>Hesabınızı tanımlamak ve profil ekranında göstermek</td></tr>
+    <tr><td>Hesap kimliği (Firebase UID)</td><td>İlerlemenizi hesabınızla eşleştirmek</td></tr>
+    <tr><td>Oyun ilerlemesi (1. maddedeki veriler)</td><td>Cihazlar arası senkronizasyon ve yedekleme</td></tr>
+  </table>
+  <p>
+    Bu veriler Google'ın <strong>Firebase Authentication</strong> ve
+    <strong>Cloud Firestore</strong> hizmetlerinde saklanır. Güvenlik kuralları,
+    verilerinize <em>yalnızca sizin</em> erişebilmesini sağlar; başka
+    kullanıcılar verilerinizi göremez.
+  </p>
+
+  <h2>3. Ağ bağlantısı gerektiren diğer işlevler</h2>
+  <ul>
+    <li>
+      <strong>Yazı tipleri:</strong> Uygulama arayüz yazı tiplerini Google Fonts
+      üzerinden indirir. Bu sırada Google'a standart bir web isteği gönderilir.
+    </li>
+    <li>
+      <strong>Bildirimler:</strong> Günlük hatırlatıcılar tamamen cihazınızda
+      oluşturulur; herhangi bir sunucuya veri gönderilmez.
+    </li>
+    <li>
+      <strong>Seslendirme (TTS):</strong> Kelime telaffuzu cihazınızın kendi
+      metin okuma motoruyla yapılır.
+    </li>
+  </ul>
+
+  <h2>4. Toplamadığımız veriler</h2>
+  <ul>
+    <li>Konum bilgisi</li>
+    <li>Rehber, fotoğraf, dosya veya mikrofon erişimi</li>
+    <li>Reklam kimliği veya reklam takibi</li>
+    <li>Analitik / kullanım izleme (analytics) verileri</li>
+    <li>Ödeme veya finansal bilgi</li>
+  </ul>
+
+  <h2>5. Verilerinizi silme</h2>
+  <p>
+    Hesabınızın ve buluttaki ilerlemenizin silinmesini istiyorsanız aşağıdaki
+    e-posta adresinden bize ulaşın; talebiniz makul bir süre içinde yerine
+    getirilir. Ayrıca uygulama içinden çıkış yapıp uygulamayı kaldırarak
+    cihazınızdaki tüm yerel verileri silebilirsiniz.
+  </p>
+
+  <h2>6. Çocukların gizliliği</h2>
+  <p>
+    Uygulama çocuklara yönelik olarak tasarlanmamıştır ve çocuklardan bilerek
+    kişisel veri toplamaz.
+  </p>
+
+  <h2>7. Değişiklikler</h2>
+  <p>
+    Bu politika güncellenebilir. Önemli değişikliklerde bu sayfadaki
+    "son güncelleme" tarihi değiştirilir.
+  </p>
+
+  <h2>8. İletişim</h2>
+  <p>
+    Sorularınız veya veri silme talepleriniz için:
+    <a href="mailto:incemrullah@gmail.com">incemrullah@gmail.com</a>
+  </p>
+
+  <footer>
+    Hangman Language · Bu politika uygulamanın Google Play'de yayınlanan
+    sürümü için geçerlidir.
+  </footer>
+</main>
+</body>
+</html>
